@@ -9,7 +9,7 @@ description = "Sales analysis in pandas: cleaning with an audit trail, cohort re
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Umer Hashmi" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["pandas>=2.0", "numpy>=1.26", "matplotlib>=3.7"]
 
 [project.optional-dependencies]
