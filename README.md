@@ -17,6 +17,23 @@ self-contained HTML report.
 
 ![Report](reports/report-preview.png)
 
+## Try it in the browser, on your own file
+
+The [live demo](https://umer-78.github.io/sales-insights/) runs the same rules on
+the sample, or on a CSV you drop in. Shopify, WooCommerce and till exports are
+recognised by their column names, anything else can be matched by hand, and the
+file never leaves the browser.
+
+- **Switch a cleaning rule off** and see what it was worth: leave the duplicates
+  in and the sample's revenue reads Rs 1.8M too high.
+- **See the rows marked up**, every old value struck out beside the new one.
+- **Pick a customer group** and light it up among all 891 customers in 3D, then
+  download the list to call.
+- **Filter by country and channel**, and every answer below follows.
+
+`tests/web` holds the browser's cleaning, months, products, cohorts, segments and
+seasons to what pandas gives for the same file.
+
 ## The pipeline
 
 ```
@@ -107,7 +124,8 @@ answer.
 
 ```bash
 ruff check .
-python -m pytest -q     # 15 tests
+python -m pytest -q                 # 15 tests
+node --test tests/web/*.test.mjs    # 11 tests of the demo against pandas
 ```
 
 Including: prices with symbols and blanks, day-first dates, the cleaning report

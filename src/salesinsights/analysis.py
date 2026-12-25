@@ -86,7 +86,8 @@ def rfm_segments(df: pd.DataFrame, as_of: pd.Timestamp | None = None) -> pd.Data
         return "needs attention"
 
     rfm["segment"] = rfm.apply(label, axis=1)
-    return rfm.sort_values("monetary", ascending=False).round(2)
+    rfm["monetary"] = rfm["monetary"].round(2)
+    return rfm.sort_values("monetary", ascending=False)
 
 
 def segment_summary(rfm: pd.DataFrame) -> pd.DataFrame:
