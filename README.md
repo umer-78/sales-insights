@@ -125,7 +125,7 @@ answer.
 ```bash
 ruff check .
 python -m pytest -q                 # 15 tests
-node --test tests/web/*.test.mjs    # 11 tests of the demo against pandas
+node --test tests/web/*.test.mjs    # 17 tests of the demo: the page, and its engine against pandas
 ```
 
 Including: prices with symbols and blanks, day-first dates, the cleaning report
