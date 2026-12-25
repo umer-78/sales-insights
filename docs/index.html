@@ -4,8 +4,8 @@
   <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sales Insights — RFM &amp; Cohort Demo</title>
-  <meta name="description" content="Messy orders export → cleaned analysis → RFM segments and cohort retention, computed live on a seeded sample with canvas charts.">
+  <title>Sales Insights: turn a messy orders file into answers</title>
+  <meta name="description" content="Drop in an orders export, or use the messy sample. Sales Insights cleans it, shows what each fix is worth, and tells you what sells, who comes back and which customers to call. Your file stays in your browser.">
   <meta name="theme-color" content="#318525" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1209" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='14' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>SI</text></svg>">
@@ -233,20 +233,21 @@
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umer Hashmi · projects">
-<meta property="og:title" content="Sales Insights — RFM &amp; Cohort Demo">
-<meta property="og:description" content="Messy orders export → cleaned analysis → RFM segments and cohort retention, computed live on a seeded sample with canvas charts.">
+<meta property="og:title" content="Sales Insights: turn a messy orders file into answers">
+<meta property="og:description" content="Drop in an orders export, or use the messy sample. Sales Insights cleans it, shows what each fix is worth, and tells you what sells, who comes back and which customers to call. Your file stays in your browser.">
 <meta property="og:url" content="https://umer-78.github.io/sales-insights/">
 <meta property="og:image" content="https://umer-78.github.io/sales-insights/og.jpg">
-<meta property="og:image:alt" content="Sales Insights — RFM &amp; Cohort Demo: the live demo">
+<meta property="og:image:alt" content="Sales Insights: turn a messy orders file into answers">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
 <style id="fx-look">:root[data-look] { --font: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif; --fx-display: 'Poppins', system-ui, sans-serif; --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fx-display-weight: 700; --fx-tracking: -0.025em; --fx-title-case: none; --fx-radius: 0px; --fx-hero-radius: 0px; --fx-control-radius: 0px; --accent: #318525; --accent-hover: #1b730b; --accent-soft: #e7f7e5; --accent-glow: rgb(49 133 37 / 0.16); --on-accent: #ffffff; --fx-2: #c46c18; --fx-3: #1fb6aa; --bg: #f5fbf4; --bg-elevated: #fcfefb; --surface: #fdfffc; --surface-2: #eef6ed; --surface-3: #e5eee4; --border: #d8e1d6; --border-strong: #bdc8bc; --line: #d8e1d6; }
 @media (prefers-color-scheme: dark) { :root[data-look]:not([data-theme="light"]) { --accent: #61b056; --accent-hover: #7bc171; --accent-soft: rgb(97 176 86 / 0.14); --accent-glow: rgb(97 176 86 / 0.2); --on-accent: #0a1508; --fx-2: #f3984f; --fx-3: #01dacc; --bg: #0a1209; --bg-elevated: #10190f; --surface: #131c12; --surface-2: #1b251a; --surface-3: #252e23; --border: #2b332a; --border-strong: #3d453b; --line: #2b332a; } }
 :root[data-look][data-theme="dark"] { --accent: #61b056; --accent-hover: #7bc171; --accent-soft: rgb(97 176 86 / 0.14); --accent-glow: rgb(97 176 86 / 0.2); --on-accent: #0a1508; --fx-2: #f3984f; --fx-3: #01dacc; --bg: #0a1209; --bg-elevated: #10190f; --surface: #131c12; --surface-2: #1b251a; --surface-3: #252e23; --border: #2b332a; --border-strong: #3d453b; --line: #2b332a; }</style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js" data-fx>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/+esm" data-fx>
 <link rel="modulepreload" href="fx3d.js" data-fx>
 <link rel="canonical" href="https://umer-78.github.io/sales-insights/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sales Insights — RFM & Cohort Demo", "url": "https://umer-78.github.io/sales-insights/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Messy orders export → cleaned analysis → RFM segments and cohort retention, computed live on a seeded sample with canvas charts.", "image": "https://umer-78.github.io/sales-insights/og.jpg", "sameAs": "https://github.com/umer-78/sales-insights"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sales Insights: turn a messy orders file into answers", "url": "https://umer-78.github.io/sales-insights/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Drop in an orders export, or use the messy sample. Sales Insights cleans it, shows what each fix is worth, and tells you what sells, who comes back and which customers to call. Your file stays in your browser.", "image": "https://umer-78.github.io/sales-insights/og.jpg", "sameAs": "https://github.com/umer-78/sales-insights"}</script>
+<link rel="stylesheet" href="viz.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
   <noscript><p style="margin:16px;padding:12px 16px;border-radius:8px;background:#fff7ed;color:#9a3412;border:1px solid #fdba74;font-family:system-ui,sans-serif">This interactive demo requires JavaScript. Please enable it to run the demo in your browser.</p></noscript>
@@ -259,918 +260,78 @@
     <a class="site-crumb" href="https://umer-78.github.io/">← All projects</a>
     <header class="top">
       <span class="fx-eyebrow">Data &amp; analytics · Python</span>
-      <div class="brand">
-        <div class="icon">SI</div>
-        <div>
-          <h1>Sales Insights</h1>
-          <p class="sub">Messy orders export → cleaned analysis → RFM segments &amp; cohort retention, computed live on a seeded sample.</p>
-        </div>
-      </div>
+      <div class="brand"><div>
+          <h1>Your orders file, read properly</h1>
+          <p class="sub">Exports are full of duplicates, blank prices and dates written backwards. This cleans yours in front of you, shows what each fix is worth, then tells you what sells, who comes back and who to call.</p>
+      </div></div>
       <div class="actions">
-        <a class="btn" href="https://github.com/umer-78/sales-insights">GitHub</a>
+        <a class="btn primary" href="#file">See it work</a>
+        <a class="btn" href="https://github.com/umer-78/sales-insights">See the code</a>
       </div>
-      <div class="fx-tags"><div><span>python</span><span>pandas</span><span>analytics</span><span>cohort-analysis</span><span>rfm</span></div></div>
+      <div class="fx-stats"><div><b>6,120</b><span>messy rows in the sample</span></div><div><b>5,940</b><span>left after cleaning, every one accounted for</span></div></div>
     </header>
 
-    <section class="card d1">
-      <h2>Sample data</h2>
-      <p class="muted" style="margin-top:0">A deterministic generator mirrors <code>sales sample</code>: ~900 customers, 10 SKUs, 19 months of orders, guest rows, returns as negative quantities, and weighted repeat buyers.</p>
-      <div class="row">
-        <div>
-          <label for="rows">Order rows</label>
-          <input id="rows" type="number" min="200" max="8000" step="100" value="2500">
-        </div>
-        <div>
-          <label for="seed">Seed</label>
-          <input id="seed" type="number" min="1" max="99999" value="11">
-        </div>
-        <div>
-          <label for="championBias">Heavy-buyer bias (%)</label>
-          <input id="championBias" type="number" min="0" max="40" value="8">
-        </div>
-        <div style="flex:0 0 auto; display:flex; gap:8px; flex-wrap:wrap">
-          <button class="primary" id="regenBtn" type="button">Regenerate + analyse</button>
-        </div>
+    <section class="card" id="file" aria-labelledby="file-h" data-fx-noreset>
+      <h2 id="file-h">First, the mess</h2>
+      <div class="drop" id="drop">
+        <p id="fileSays"></p>
+        <div class="drop-go"><label class="btn primary" for="pick">Use your own file</label><input id="pick" type="file" accept=".csv,.txt,.tsv,text/csv"><button type="button" id="sample" hidden>Back to the sample</button><button type="button" id="save">Download the clean file</button></div>
+        <p class="fine">A CSV from Shopify, WooCommerce, a till or a spreadsheet. It’s read here in your browser and never uploaded.</p>
       </div>
-      <div class="stats" aria-live="polite">
-        <div class="stat"><div class="k">Rows in</div><div class="v" id="statRows">—</div></div>
-        <div class="stat"><div class="k">Net revenue</div><div class="v" id="statRev">—</div></div>
-        <div class="stat"><div class="k">Identifiable customers</div><div class="v" id="statCust">—</div></div>
-        <div class="stat"><div class="k">Returns kept</div><div class="v" id="statRet">—</div></div>
-        <div class="stat"><div class="k">Guest rows</div><div class="v" id="statGuest">—</div></div>
+      <details class="cols" id="cols"><summary>Which column is which</summary><div class="col-grid" id="colGrid"></div></details>
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <div id="cleanArea">
+        <div class="ledger" id="ledger"></div>
+        <p class="big-line" id="cleanSays" aria-live="polite"></p>
+        <h3>The rows themselves</h3>
+        <div class="seg" id="rowKind" role="group" aria-label="Which rows to show"></div>
+        <div class="raw" id="raw" tabindex="0" aria-label="Rows from the file with every change marked"></div>
       </div>
     </section>
 
-    <section class="card d2">
-      <h2>Views</h2>
-      <div class="tabs" role="tablist">
-        <button type="button" class="active" data-tab="rfm" role="tab" aria-selected="true">RFM segments</button>
-        <button type="button" data-tab="cohort" role="tab" aria-selected="false">Cohort retention</button>
-        <button type="button" data-tab="monthly" role="tab" aria-selected="false">Monthly revenue</button>
-        <button type="button" data-tab="products" role="tab" aria-selected="false">Top products</button>
-      </div>
-
-      <div id="panel-rfm" role="tabpanel">
-        <div class="table-wrap">
-          <table id="segTable">
-            <thead>
-              <tr>
-                <th>Segment</th>
-                <th class="num">Customers</th>
-                <th class="num">Revenue</th>
-                <th class="num">Share</th>
-                <th class="num">Avg orders</th>
-                <th class="num">Avg recency (d)</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="note">Click a segment to highlight it in the chart. Quartile scores: R 4 = most recent; F/M 4 = highest. Labels match <code>rfm_segments()</code>.</p>
-        <canvas id="segChart" width="900" height="360" role="img" aria-label="Revenue share by RFM segment"></canvas>
-        <div class="legend" id="segLegend"></div>
-        <details style="margin-top:12px">
-          <summary class="muted" style="cursor:pointer">Top 15 customers in the selected (or overall) view</summary>
-          <div class="table-wrap" style="margin-top:8px">
-            <table id="topCust">
-              <thead><tr><th>Customer</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Recency</th><th>Segment</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-
-      <div id="panel-cohort" role="tabpanel" hidden>
-        <p class="muted" style="margin-top:0">Share of each signup-month cohort that bought again N months later. <b>Guests excluded</b> — they cannot be followed over time.</p>
-        <div class="heat-wrap">
-          <table class="heat" id="cohortHeat"><thead></thead><tbody></tbody></table>
-        </div>
-        <p class="note" id="cohortNote"></p>
-        <canvas id="cohortChart" width="900" height="340" role="img" aria-label="Cohort retention curves"></canvas>
-        <div class="legend"><span>One line per cohort (offset 0 always 100%). Hover the table for values.</span></div>
-      </div>
-
-      <div id="panel-monthly" role="tabpanel" hidden>
-        <p class="muted" style="margin-top:0">Net revenue (sales − returns) by month — same buckets as <code>monthly_summary()</code>.</p>
-        <canvas id="monthChart" width="900" height="340" role="img" aria-label="Monthly net revenue"></canvas>
-      </div>
-
-      <div id="panel-products" role="tabpanel" hidden>
-        <p class="muted" style="margin-top:0">Units and revenue with return rates — <code>top_products()</code> style.</p>
-        <div class="table-wrap">
-          <table id="prodTable">
-            <thead><tr><th>Product</th><th>Category</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Return rate</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <canvas id="prodChart" width="900" height="320" role="img" aria-label="Top products by revenue" style="margin-top:12px"></canvas>
-      </div>
+    <div id="answersArea">
+    <section class="card" id="months" aria-labelledby="months-h" data-fx-noreset>
+      <h2 id="months-h">How’s business?</h2>
+      <div class="filters"><div class="field"><label for="country">Country</label><select id="country"></select></div><div class="field"><label for="channel">Channel</label><select id="channel"></select></div><p class="fine">These choices apply to everything below.</p></div>
+      <p class="big-line" id="monthSays" aria-live="polite"></p>
+      <div id="monthChart"></div>
     </section>
 
-    <div class="grid two">
-      <section class="card d3">
-        <h2>The pipeline</h2>
-        <div class="mono muted" style="font-size:13px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px;white-space:pre-wrap">orders.csv ─▶ clean (report)
-        ─▶ analysis ─▶ CLI tables
-        ─▶ HTML report</div>
-        <p class="muted" style="margin-bottom:0">Cleaning reports duplicates removed, blank prices dropped, guests kept, returns kept negative, country spellings normalised.</p>
-      </section>
-      <section class="card d4">
-        <h2>RFM rules</h2>
-        <ul class="muted" style="margin:0;padding-left:20px;font-size:14px">
-          <li>R ≥ 3 &amp; F ≥ 3 &amp; M ≥ 3 → <b>champions</b></li>
-          <li>R ≥ 3 &amp; F ≥ 3 → <b>loyal</b></li>
-          <li>R ≥ 3 &amp; F ≤ 2 → <b>new or occasional</b></li>
-          <li>R ≤ 2 &amp; F ≥ 3 &amp; M ≥ 3 → <b>at risk (valuable)</b></li>
-          <li>R = 1 &amp; F ≤ 2 → <b>lost</b></li>
-          <li>else → <b>needs attention</b></li>
-        </ul>
-        <p class="muted" style="margin-bottom:0">Quartiles with <code>duplicates=drop</code> for ties; F/M ranked first so small shops with ties still split.</p>
-      </section>
+    <section class="card" id="people" aria-labelledby="people-h" data-fx-noreset>
+      <h2 id="people-h">Who should you call?</h2>
+      <p class="lead">Every dot is a customer, placed by how recently they bought, how often, and how much they’ve spent. Pick a group to light it up.</p>
+      <div class="groups" id="groups" role="group" aria-label="Customer groups"></div>
+      <div class="crowd">
+        <div class="stage3d" id="cloud" aria-label="Customers in 3D by days since last order, number of orders and money spent. Drag or use the arrow keys to turn it."></div>
+        <div class="call-list"><p class="big-line small" id="groupSays" aria-live="polite"></p><div id="callTable"></div><button type="button" id="saveCalls">Download this list</button></div>
+      </div>
+      <div class="winback" id="winback"><div class="field"><label for="win">If this many came back for one more order <output id="winV">20%</output></label><input id="win" type="range" min="5" max="100" step="5" value="20"></div><p class="big-line small" id="winSays" aria-live="polite"></p></div>
+    </section>
+
+    <section class="card" id="loyal" aria-labelledby="loyal-h" data-fx-noreset>
+      <h2 id="loyal-h">Do they come back?</h2>
+      <p class="big-line" id="loyalSays"></p>
+      <div class="heat-wrap" id="heat" tabindex="0" aria-label="Share of each month’s new customers who bought again, month by month"></div>
+      <p class="fine">Each row is the customers who first bought that month. Rows without a customer can’t be followed, so they’re left out. Counting them as one person is how these charts start to lie.</p>
+    </section>
+
+    <section class="card" id="sells" aria-labelledby="sells-h" data-fx-noreset>
+      <h2 id="sells-h">What sells, and what comes back</h2>
+      <p class="big-line" id="sellSays"></p>
+      <div class="shelf" id="shelf"></div>
+    </section>
+
+    <section class="card" id="when" aria-labelledby="when-h" data-fx-noreset>
+      <h2 id="when-h">When is it busy?</h2>
+      <p class="big-line" id="whenSays"></p>
+      <div class="when"><div><h3>By month of the year</h3><div id="byMonth"></div></div><div><h3>By day of the week</h3><div id="byDay"></div></div></div>
+    </section>
     </div>
 
-    <footer>15 tests · Python 3.10+ · pandas 2.0+ · Built by <a href="https://github.com/umer-78">Umer Hashmi</a></footer>
+    <footer>The rules and figures match <a href="https://github.com/umer-78/sales-insights">the Python package</a>, checked against pandas. The sample shop is generated, so its numbers describe no real business. Built by <a href="https://github.com/umer-78">Umer Hashmi</a>.</footer>
   </div>
-
-  <script>
-    'use strict';
-    const $ = id => document.getElementById(id);
-
-    const PRODUCTS = [
-      { sku: 'SKU-1001', product: 'Mechanical keyboard', category: 'Peripherals', price: 9800 },
-      { sku: 'SKU-1002', product: 'Wireless mouse', category: 'Peripherals', price: 2600 },
-      { sku: 'SKU-1003', product: 'USB-C cable 2m', category: 'Cables', price: 850 },
-      { sku: 'SKU-1004', product: 'HDMI cable 1.5m', category: 'Cables', price: 1300 },
-      { sku: 'SKU-1005', product: '24 inch monitor', category: 'Displays', price: 32900 },
-      { sku: 'SKU-1006', product: 'Laptop stand', category: 'Accessories', price: 4200 },
-      { sku: 'SKU-1007', product: 'Noise cancelling headset', category: 'Audio', price: 6900 },
-      { sku: 'SKU-1008', product: '1TB portable SSD', category: 'Storage', price: 13500 },
-      { sku: 'SKU-1009', product: 'Webcam 1080p', category: 'Video', price: 5400 },
-      { sku: 'SKU-1010', product: '65W GaN charger', category: 'Power', price: 3900 }
-    ];
-    const COUNTRIES = ['Pakistan', 'pakistan', 'PK', 'United Arab Emirates', 'UAE', 'United Kingdom', 'UK', 'Saudi Arabia'];
-    const CHANNELS = ['website', 'marketplace', 'retail', 'Website'];
-    const SEGMENT_ORDER = [
-      'champions', 'at risk (valuable)', 'needs attention',
-      'new or occasional', 'lost', 'loyal'
-    ];
-    const SEGMENT_COLORS = {
-      'champions': '#15803d',
-      'loyal': '#2563eb',
-      'at risk (valuable)': '#d97706',
-      'needs attention': '#7c3aed',
-      'new or occasional': '#0891b2',
-      'lost': '#b91c1c'
-    };
-
-    function mulberry32(a) {
-      return function() {
-        let t = a += 0x6D2B79F5;
-        t = Math.imul(t ^ t >>> 15, t | 1);
-        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-        return ((t ^ t >>> 14) >>> 0) / 4294967296;
-      };
-    }
-    function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
-    function weightedPick(rng, arr, weights) {
-      const total = weights.reduce((a, b) => a + b, 0);
-      let r = rng() * total;
-      for (let i = 0; i < arr.length; i++) { r -= weights[i]; if (r <= 0) return arr[i]; }
-      return arr[arr.length - 1];
-    }
-
-    // Generator aligned with generate.py (seeded, messy on purpose)
-    function generateOrders(rows, seed, biasPct) {
-      const rng = mulberry32(seed);
-      const nCustomers = 899;
-      const customers = Array.from({ length: nCustomers }, (_, i) => 'C' + String(i + 1).padStart(5, '0'));
-      const heavy = Math.round(nCustomers * (biasPct / 100));
-      const weights = customers.map((_, i) => i < heavy ? 8 : 1);
-
-      const start = Date.now() - 545 * 86400000;
-      const records = [];
-      for (let i = 0; i < rows; i++) {
-        const day = Math.floor(rng() * 540);
-        let date = new Date(start + day * 86400000 + Math.floor(rng() * 14 + 8) * 3600000);
-        if ((date.getMonth() === 10 || date.getMonth() === 11) && rng() < 0.25) {
-          // seasonality lift already via month; no extra shift needed for demo
-        }
-        const p = pick(rng, PRODUCTS);
-        const quantity = weightedPick(rng, [1, 2, 3, 5], [70, 20, 7, 3]);
-        const discount = weightedPick(rng, [0, 5, 10, 20], [70, 15, 10, 5]);
-        const country = pick(rng, COUNTRIES);
-        const channel = pick(rng, CHANNELS);
-        records.push({
-          order_id: 'ORD-' + (100000 + i),
-          order_date: date,
-          customer_id: weightedPick(rng, customers, weights),
-          sku: p.sku, product: p.product, category: p.category,
-          unit_price: p.price, quantity, discount_percent: discount,
-          country, channel, is_return: false
-        });
-      }
-      // mess: 2% guest blanks, 3% returns negative, 2% duplicates
-      const nGuest = Math.floor(rows * 0.02);
-      for (let k = 0; k < nGuest; k++) {
-        records[Math.floor(rng() * records.length)].customer_id = null;
-      }
-      const nRet = Math.floor(rows * 0.03);
-      for (let k = 0; k < nRet; k++) {
-        const r = records[Math.floor(rng() * records.length)];
-        r.quantity = -Math.abs(r.quantity);
-        r.is_return = true;
-      }
-      const nDup = Math.floor(rows * 0.02);
-      for (let k = 0; k < nDup; k++) {
-        const src = records[Math.floor(rng() * records.length)];
-        records.push({ ...src });
-      }
-      // normalise country spellings like the clean step
-      const norm = { 'PK': 'Pakistan', 'pakistan': 'Pakistan', 'UAE': 'United Arab Emirates', 'UK': 'United Kingdom' };
-      for (const r of records) {
-        r.country = norm[r.country] || r.country;
-        if (!r.customer_id) r.customer_id = 'guest';
-        r.revenue = r.unit_price * r.quantity * (1 - r.discount_percent / 100);
-      }
-      return records;
-    }
-
-    function monthKey(d) {
-      return d.getFullYear() * 12 + d.getMonth();
-    }
-    function monthLabel(key) {
-      const y = Math.floor(key / 12);
-      const m = key % 12;
-      return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m] + ' ' + String(y).slice(2);
-    }
-    function fmtRs(n) {
-      const abs = Math.abs(n);
-      const sign = n < 0 ? '−' : '';
-      if (abs >= 1e7) return sign + 'Rs ' + (abs / 1e7).toFixed(2) + 'M';
-      if (abs >= 1e5) return sign + 'Rs ' + (abs / 1e5).toFixed(2) + 'L';
-      return sign + 'Rs ' + Math.round(abs).toLocaleString('en-US');
-    }
-
-    // Quartile scores (R reversed: low recency days → high score)
-    function qcutDescending(values, labels) {
-      // values: original metric where lower is "better" for recency days
-      const sorted = values.slice().sort((a, b) => a - b);
-      const n = sorted.length;
-      const qs = [0.25, 0.5, 0.75].map(p => {
-        const idx = Math.min(n - 1, Math.floor(p * n));
-        return sorted[idx];
-      });
-      return values.map(v => {
-        if (v <= qs[0]) return labels[0];
-        if (v <= qs[1]) return labels[1];
-        if (v <= qs[2]) return labels[2];
-        return labels[3];
-      });
-    }
-
-    function qcutAscendingRanked(ranked, labels) {
-      // ranked: array of {key, value} ranked by value asc, ties broken by order
-      const n = ranked.length;
-      const score = new Map();
-      ranked.forEach((r, i) => {
-        let q;
-        if (i < n * 0.25) q = 1;
-        else if (i < n * 0.5) q = 2;
-        else if (i < n * 0.75) q = 3;
-        else q = 4;
-        score.set(r.key, q);
-      });
-      return score;
-    }
-
-    function rfmLabel(r, f, m) {
-      if (r >= 3 && f >= 3 && m >= 3) return 'champions';
-      if (r >= 3 && f >= 3) return 'loyal';
-      if (r >= 3 && f <= 2) return 'new or occasional';
-      if (r <= 2 && f >= 3 && m >= 3) return 'at risk (valuable)';
-      if (r === 1 && f <= 2) return 'lost';
-      return 'needs attention';
-    }
-
-    function analyse(orders) {
-      const sales = orders.filter(o => !o.is_return);
-      const identified = sales.filter(o => o.customer_id !== 'guest');
-      const returns = orders.filter(o => o.is_return);
-      const netRevenue = sales.reduce((s, o) => s + o.revenue, 0) -
-                         returns.reduce((s, o) => s + Math.abs(o.revenue), 0);
-
-      // RFM
-      const byCust = new Map();
-      for (const o of identified) {
-        if (!byCust.has(o.customer_id)) {
-          byCust.set(o.customer_id, { customer_id: o.customer_id, last: -Infinity, orders: new Set(), monetary: 0 });
-        }
-        const c = byCust.get(o.customer_id);
-        if (o.order_date.getTime() > c.last) c.last = o.order_date.getTime();
-        c.orders.add(o.order_id);
-        c.monetary += o.revenue;
-      }
-      const asOf = Math.max(...sales.map(o => o.order_date.getTime()));
-      const rows = [...byCust.values()].map(c => ({
-        customer_id: c.customer_id,
-        frequency: c.orders.size,
-        monetary: c.monetary,
-        recency_days: Math.floor((asOf - c.last) / 86400000)
-      }));
-
-      // R: lower days → higher score → labels [4,3,2,1] on ascending days
-      const rScores = qcutDescending(rows.map(r => r.recency_days), [4, 3, 2, 1]);
-      rows.forEach((r, i) => { r.r_score = rScores[i]; });
-
-      const fRank = rows.map(r => ({ key: r.customer_id, value: r.frequency }))
-        .sort((a, b) => a.value - b.value);
-      const mRank = rows.map(r => ({ key: r.customer_id, value: r.monetary }))
-        .sort((a, b) => a.value - b.value);
-      const fMap = qcutAscendingRanked(fRank);
-      const mMap = qcutAscendingRanked(mRank);
-      for (const r of rows) {
-        r.f_score = fMap.get(r.customer_id);
-        r.m_score = mMap.get(r.customer_id);
-        r.segment = rfmLabel(r.r_score, r.f_score, r.m_score);
-      }
-      rows.sort((a, b) => b.monetary - a.monetary);
-
-      const segMap = new Map();
-      for (const seg of SEGMENT_ORDER) {
-        segMap.set(seg, { segment: seg, customers: 0, revenue: 0, ordersSum: 0, recencySum: 0 });
-      }
-      for (const r of rows) {
-        const s = segMap.get(r.segment);
-        s.customers++;
-        s.revenue += r.monetary;
-        s.ordersSum += r.frequency;
-        s.recencySum += r.recency_days;
-      }
-      const totalRev = rows.reduce((s, r) => s + r.monetary, 0) || 1;
-      const segments = [...segMap.values()]
-        .filter(s => s.customers > 0)
-        .map(s => ({
-          segment: s.segment,
-          customers: s.customers,
-          revenue: s.revenue,
-          share: 100 * s.revenue / totalRev,
-          avg_orders: s.ordersSum / s.customers,
-          avg_recency: s.recencySum / s.customers
-        }))
-        .sort((a, b) => b.revenue - a.revenue);
-
-      // Cohort retention (guests excluded, 6 months)
-      const cohortOf = new Map();
-      for (const o of identified) {
-        const prev = cohortOf.get(o.customer_id);
-        const mk = monthKey(o.order_date);
-        if (prev === undefined || mk < prev) cohortOf.set(o.customer_id, mk);
-      }
-      const offsets = new Map(); // cohort → Map(offset → Set customers)
-      for (const o of identified) {
-        const cohort = cohortOf.get(o.customer_id);
-        const off = monthKey(o.order_date) - cohort;
-        if (off < 0 || off > 6) continue;
-        if (!offsets.has(cohort)) offsets.set(cohort, new Map());
-        const m = offsets.get(cohort);
-        if (!m.has(off)) m.set(off, new Set());
-        m.get(off).add(o.customer_id);
-      }
-      const cohorts = [...offsets.keys()].sort((a, b) => a - b);
-      const cohortRows = cohorts.map(c => {
-        const m = offsets.get(c);
-        const size = (m.get(0) || new Set()).size || 1;
-        const cells = [];
-        for (let off = 0; off <= 6; off++) {
-          const s = m.get(off);
-          cells.push(s ? Math.round(1000 * s.size / size) / 10 : null);
-        }
-        return { cohort: c, size, cells };
-      });
-
-      // Monthly net revenue
-      const revByMonth = new Map();
-      const retByMonth = new Map();
-      for (const o of sales) {
-        const k = monthKey(o.order_date);
-        revByMonth.set(k, (revByMonth.get(k) || 0) + o.revenue);
-      }
-      for (const o of returns) {
-        const k = monthKey(o.order_date);
-        retByMonth.set(k, (retByMonth.get(k) || 0) + Math.abs(o.revenue));
-      }
-      const months = [...new Set([...revByMonth.keys(), ...retByMonth.keys()])].sort((a, b) => a - b);
-      const monthly = months.map(k => ({
-        month: k,
-        net: (revByMonth.get(k) || 0) - (retByMonth.get(k) || 0),
-        returns: retByMonth.get(k) || 0
-      }));
-
-      // Top products
-      const prodMap = new Map();
-      for (const o of sales) {
-        if (!prodMap.has(o.sku)) {
-          prodMap.set(o.sku, { sku: o.sku, product: o.product, category: o.category, units: 0, revenue: 0, returned: 0 });
-        }
-        const p = prodMap.get(o.sku);
-        p.units += o.quantity;
-        p.revenue += o.revenue;
-      }
-      for (const o of returns) {
-        const p = prodMap.get(o.sku);
-        if (p) p.returned += Math.abs(o.quantity);
-      }
-      const products = [...prodMap.values()]
-        .map(p => ({
-          ...p,
-          return_rate: 100 * p.returned / Math.max(1, p.units + p.returned)
-        }))
-        .sort((a, b) => b.revenue - a.revenue);
-
-      const guestRows = orders.filter(o => o.customer_id === 'guest' || !o.customer_id).length;
-
-      return {
-        rows: orders.length,
-        netRevenue,
-        customers: rows.length,
-        returns: returns.length,
-        guestRows,
-        segments,
-        rfmRows: rows,
-        cohorts: cohortRows,
-        monthly,
-        products
-      };
-    }
-
-    // ---- Drawing ----
-    const styles = () => getComputedStyle(document.documentElement);
-    function cssVar(name, fallback) {
-      return styles().getPropertyValue(name).trim() || fallback;
-    }
-
-    function prepCanvas(canvas, cssH) {
-      const dpr = window.devicePixelRatio || 1;
-      const w = canvas.clientWidth || canvas.width;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(cssH * dpr);
-      canvas.style.height = cssH + 'px';
-      const ctx = canvas.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, cssH);
-      return { ctx, w, h: cssH };
-    }
-
-    function drawSegmentChart(segments, selected) {
-      const canvas = $('segChart');
-      const { ctx, w, h } = prepCanvas(canvas, 360);
-      const pad = { l: 150, r: 24, t: 16, b: 36 };
-      const plotW = w - pad.l - pad.r;
-      const plotH = h - pad.t - pad.b;
-      const max = Math.max(...segments.map(s => s.share), 1);
-      const rowH = plotH / segments.length;
-
-      const muted = cssVar('--muted', '#5d6573');
-      const border = cssVar('--border', '#dde1e8');
-      const text = cssVar('--text', '#16181d');
-
-      segments.forEach((s, i) => {
-        const y = pad.t + i * rowH + rowH * 0.2;
-        const bh = rowH * 0.6;
-        const bw = (s.share / max) * plotW;
-        const dim = selected && selected !== s.segment;
-        ctx.globalAlpha = dim ? 0.3 : 1;
-        ctx.fillStyle = SEGMENT_COLORS[s.segment] || cssVar('--accent', '#2563eb');
-        ctx.fillRect(pad.l, y, bw, bh);
-        ctx.fillStyle = text;
-        ctx.font = '13px system-ui';
-        ctx.textAlign = 'right';
-        ctx.fillText(s.segment, pad.l - 10, y + bh * 0.7);
-        ctx.textAlign = 'left';
-        ctx.font = 'bold 13px ui-monospace, monospace';
-        ctx.fillText(s.share.toFixed(1) + '%', pad.l + bw + 8, y + bh * 0.7);
-        ctx.globalAlpha = 1;
-      });
-
-      // baseline
-      ctx.strokeStyle = border;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, pad.t);
-      ctx.lineTo(pad.l, pad.t + plotH);
-      ctx.stroke();
-
-      ctx.fillStyle = muted;
-      ctx.font = '12px system-ui';
-      ctx.textAlign = 'center';
-      ctx.fillText('share of customer revenue (%)', pad.l + plotW / 2, h - 10);
-    }
-
-    function drawCohortChart(cohorts) {
-      const canvas = $('cohortChart');
-      const { ctx, w, h } = prepCanvas(canvas, 340);
-      const pad = { l: 48, r: 120, t: 20, b: 40 };
-      const plotW = w - pad.l - pad.r;
-      const plotH = h - pad.t - pad.b;
-      const muted = cssVar('--muted', '#5d6573');
-      const border = cssVar('--border', '#dde1e8');
-      const accent = cssVar('--accent', '#2563eb');
-
-      // grid
-      ctx.strokeStyle = border;
-      ctx.fillStyle = muted;
-      ctx.font = '11px system-ui';
-      ctx.textAlign = 'right';
-      for (let p = 0; p <= 100; p += 25) {
-        const y = pad.t + plotH - (p / 100) * plotH;
-        ctx.beginPath();
-        ctx.moveTo(pad.l, y);
-        ctx.lineTo(pad.l + plotW, y);
-        ctx.stroke();
-        ctx.fillText(p + '%', pad.l - 8, y + 4);
-      }
-      ctx.textAlign = 'center';
-      for (let off = 0; off <= 6; off++) {
-        const x = pad.l + (off / 6) * plotW;
-        ctx.fillText('M' + off, x, pad.t + plotH + 18);
-      }
-
-      // palette per cohort
-      const palette = ['#2563eb', '#15803d', '#d97706', '#7c3aed', '#0891b2', '#b91c1c', '#db2777', '#65a30d', '#ea580c', '#4f46e5', '#0d9488', '#9333ea'];
-      // only draw last 12 cohorts for readability
-      const show = cohorts.slice(-12);
-      show.forEach((c, ci) => {
-        ctx.strokeStyle = palette[ci % palette.length];
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        let started = false;
-        c.cells.forEach((v, off) => {
-          if (v == null) return;
-          const x = pad.l + (off / 6) * plotW;
-          const y = pad.t + plotH - (v / 100) * plotH;
-          if (!started) { ctx.moveTo(x, y); started = true; }
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-        // legend
-        const lastVal = [...c.cells].reverse().find(v => v != null);
-        if (lastVal != null) {
-          const y = pad.t + plotH - (lastVal / 100) * plotH;
-          ctx.fillStyle = palette[ci % palette.length];
-          ctx.font = '11px ui-monospace, monospace';
-          ctx.textAlign = 'left';
-          ctx.fillText(monthLabel(c.cohort), pad.l + plotW + 8, y + 4);
-        }
-      });
-      ctx.lineWidth = 1;
-    }
-
-    function heatColor(pct) {
-      if (pct == null) return null;
-      // 0 → surface-2 feel, 100 → accent
-      const t = Math.min(1, pct / 100);
-      const r = Math.round(37 + (1 - t) * 0);
-      // simple blend between #dbeafe and #2563eb in light; use fixed scale for both schemes
-      const from = [37, 99, 235];
-      const to = [219, 234, 254];
-      const rr = Math.round(to[0] + (from[0] - to[0]) * t);
-      const gg = Math.round(to[1] + (from[1] - to[1]) * t);
-      const bb = Math.round(to[2] + (from[2] - to[2]) * t);
-      const alpha = 0.25 + 0.75 * t;
-      return `rgba(${rr},${gg},${bb},${alpha})`;
-    }
-
-    function renderCohortTable(cohorts) {
-      const table = $('cohortHeat');
-      const thead = table.querySelector('thead');
-      const tbody = table.querySelector('tbody');
-      thead.innerHTML = '<tr><th>Cohort</th><th class="num">Size</th>' +
-        Array.from({ length: 7 }, (_, i) => `<th class="num">M${i}</th>`).join('') + '</tr>';
-      tbody.innerHTML = cohorts.map(c => {
-        const cells = c.cells.map(v => {
-          if (v == null) return '<td class="empty">—</td>';
-          const bg = heatColor(v);
-          const ink = v > 55 ? '#fff' : '';
-          return `<td style="background:${bg};color:${ink}">${v}%</td>`;
-        }).join('');
-        return `<tr><th style="text-align:left;font-family:var(--mono);font-size:12px">${monthLabel(c.cohort)}</th><td class="num">${c.size}</td>${cells}</tr>`;
-      }).join('');
-
-      const withRepeat = cohorts.filter(c => c.cells[1] != null && c.cells[1] > 0);
-      const avg = withRepeat.length
-        ? withRepeat.reduce((s, c) => s + c.cells[1], 0) / withRepeat.length
-        : 0;
-      $('cohortNote').textContent =
-        `Showing ${cohorts.length} cohorts · average month-1 repeat rate ≈ ${avg.toFixed(1)}%` +
-        (withRepeat.length ? ` (over ${withRepeat.length} cohorts with M1 data).` : '.');
-    }
-
-    function drawMonthly(monthly) {
-      const canvas = $('monthChart');
-      const { ctx, w, h } = prepCanvas(canvas, 340);
-      const pad = { l: 64, r: 16, t: 16, b: 56 };
-      const plotW = w - pad.l - pad.r;
-      const plotH = h - pad.t - pad.b;
-      const max = Math.max(...monthly.map(m => m.net), 1);
-      const barW = plotW / Math.max(monthly.length, 1);
-      const muted = cssVar('--muted', '#5d6573');
-      const border = cssVar('--border', '#dde1e8');
-      const accent = cssVar('--accent', '#2563eb');
-      const text = cssVar('--text', '#16181d');
-
-      ctx.strokeStyle = border;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, pad.t);
-      ctx.lineTo(pad.l, pad.t + plotH);
-      ctx.lineTo(pad.l + plotW, pad.t + plotH);
-      ctx.stroke();
-
-      monthly.forEach((m, i) => {
-        const bh = (m.net / max) * (plotH - 8);
-        const x = pad.l + i * barW + barW * 0.15;
-        const y = pad.t + plotH - bh;
-        ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.85;
-        ctx.fillRect(x, y, barW * 0.7, bh);
-        ctx.globalAlpha = 1;
-        if (i % 2 === 0) {
-          ctx.save();
-          ctx.translate(pad.l + i * barW + barW / 2, pad.t + plotH + 14);
-          ctx.fillStyle = muted;
-          ctx.font = '10px ui-monospace, monospace';
-          ctx.textAlign = 'right';
-          ctx.rotate(-Math.PI / 4);
-          ctx.fillText(monthLabel(m.month), 0, 0);
-          ctx.restore();
-        }
-      });
-
-      ctx.fillStyle = muted;
-      ctx.font = '12px system-ui';
-      ctx.textAlign = 'left';
-      ctx.fillText('peak ' + fmtRs(max), pad.l + 4, pad.t + 14);
-      ctx.textAlign = 'center';
-      ctx.fillText('net revenue by month', pad.l + plotW / 2, h - 8);
-    }
-
-    function drawProducts(products) {
-      const top = products.slice(0, 8);
-      const canvas = $('prodChart');
-      const { ctx, w, h } = prepCanvas(canvas, 320);
-      const pad = { l: 200, r: 24, t: 12, b: 36 };
-      const plotW = w - pad.l - pad.r;
-      const plotH = h - pad.t - pad.b;
-      const max = Math.max(...top.map(p => p.revenue), 1);
-      const rowH = plotH / top.length;
-      const muted = cssVar('--muted', '#5d6573');
-      const text = cssVar('--text', '#16181d');
-      const accent = cssVar('--accent', '#2563eb');
-
-      top.forEach((p, i) => {
-        const y = pad.t + i * rowH + rowH * 0.2;
-        const bh = rowH * 0.6;
-        const bw = (p.revenue / max) * plotW;
-        ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.85;
-        ctx.fillRect(pad.l, y, bw, bh);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = text;
-        ctx.font = '13px system-ui';
-        ctx.textAlign = 'right';
-        ctx.fillText(p.product, pad.l - 10, y + bh * 0.7);
-        ctx.textAlign = 'left';
-        ctx.font = '12px ui-monospace, monospace';
-        ctx.fillStyle = muted;
-        ctx.fillText(fmtRs(p.revenue) + '  ·  ' + p.return_rate.toFixed(1) + '% ret', pad.l + bw + 8, y + bh * 0.7);
-      });
-    }
-
-    // ---- State / render ----
-    let analysis = null;
-    let selectedSeg = null;
-    let activeTab = 'rfm';
-
-    function renderAll() {
-      if (!analysis) return;
-      $('statRows').textContent = analysis.rows.toLocaleString('en-US');
-      $('statRev').textContent = fmtRs(analysis.netRevenue);
-      $('statCust').textContent = analysis.customers.toLocaleString('en-US');
-      $('statRet').textContent = analysis.returns.toLocaleString('en-US');
-      $('statGuest').textContent = analysis.guestRows.toLocaleString('en-US');
-
-      // RFM table
-      const tbody = $('segTable').querySelector('tbody');
-      tbody.innerHTML = analysis.segments.map(s => `
-        <tr data-seg="${escAttr(s.segment)}" class="${selectedSeg === s.segment ? 'sel' : ''}">
-          <td><span class="swatch" style="background:${SEGMENT_COLORS[s.segment] || '#888'}"></span>${esc(s.segment)}</td>
-          <td class="num">${s.customers.toLocaleString('en-US')}</td>
-          <td class="num">${fmtRs(s.revenue)}</td>
-          <td class="num">${s.share.toFixed(1)}%</td>
-          <td class="num">${s.avg_orders.toFixed(1)}</td>
-          <td class="num">${s.avg_recency.toFixed(0)}</td>
-        </tr>`).join('');
-      tbody.querySelectorAll('tr[data-seg]').forEach(tr => {
-        tr.addEventListener('click', () => {
-          selectedSeg = selectedSeg === tr.dataset.seg ? null : tr.dataset.seg;
-          renderAll();
-          showTab('rfm');
-        });
-      });
-
-      drawSegmentChart(analysis.segments, selectedSeg);
-      $('segLegend').innerHTML = analysis.segments.map(s =>
-        `<span><i class="swatch" style="background:${SEGMENT_COLORS[s.segment] || '#888'}"></i>${esc(s.segment)}</span>`
-      ).join('');
-
-      // top customers
-      const pool = selectedSeg
-        ? analysis.rfmRows.filter(r => r.segment === selectedSeg)
-        : analysis.rfmRows;
-      $('topCust').querySelector('tbody').innerHTML = pool.slice(0, 15).map(r => `
-        <tr>
-          <td class="mono">${esc(r.customer_id)}</td>
-          <td class="num">${r.frequency}</td>
-          <td class="num">${fmtRs(r.monetary)}</td>
-          <td class="num">${r.recency_days}</td>
-          <td>${esc(r.segment)}</td>
-        </tr>`).join('');
-
-      renderCohortTable(analysis.cohorts);
-      drawCohortChart(analysis.cohorts);
-      drawMonthly(analysis.monthly);
-
-      $('prodTable').querySelector('tbody').innerHTML = analysis.products.map(p => `
-        <tr>
-          <td>${esc(p.product)}</td>
-          <td class="muted">${esc(p.category)}</td>
-          <td class="num">${p.units.toLocaleString('en-US')}</td>
-          <td class="num">${fmtRs(p.revenue)}</td>
-          <td class="num">${p.return_rate.toFixed(1)}%</td>
-        </tr>`).join('');
-      drawProducts(analysis.products);
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-    function escAttr(s) { return esc(s); }
-
-    function showTab(name) {
-      activeTab = name;
-      document.querySelectorAll('.tabs button').forEach(b => {
-        const on = b.dataset.tab === name;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      for (const id of ['rfm', 'cohort', 'monthly', 'products']) {
-        $('panel-' + id).hidden = id !== name;
-      }
-      // redraw visible canvas (clientWidth needs layout)
-      requestAnimationFrame(() => {
-        if (!analysis) return;
-        if (name === 'rfm') drawSegmentChart(analysis.segments, selectedSeg);
-        if (name === 'cohort') drawCohortChart(analysis.cohorts);
-        if (name === 'monthly') drawMonthly(analysis.monthly);
-        if (name === 'products') drawProducts(analysis.products);
-      });
-    }
-
-    function regenerate() {
-      const rows = Math.min(8000, Math.max(200, +$('rows').value || 2500));
-      const seed = Math.max(1, +$('seed').value || 11);
-      const bias = Math.min(40, Math.max(0, +$('championBias').value || 8));
-      const orders = generateOrders(rows, seed, bias);
-      analysis = analyse(orders);
-      selectedSeg = null;
-      renderAll();
-      showTab(activeTab);
-    }
-
-    document.querySelectorAll('.tabs button').forEach(btn => {
-      btn.addEventListener('click', () => showTab(btn.dataset.tab));
-    });
-    $('regenBtn').addEventListener('click', regenerate);
-    window.addEventListener('resize', () => {
-      requestAnimationFrame(() => {
-        if (!analysis) return;
-        if (activeTab === 'rfm') drawSegmentChart(analysis.segments, selectedSeg);
-        if (activeTab === 'cohort') drawCohortChart(analysis.cohorts);
-        if (activeTab === 'monthly') drawMonthly(analysis.monthly);
-        if (activeTab === 'products') drawProducts(analysis.products);
-      });
-    });
-
-    regenerate();
-  </script>
-
   </main>
-  <!-- share-link: "Copy link" saves this demo's inputs in the URL (?s=...) so the link reopens with the same result. -->
-  <style>
-    .share-link-row { display: flex; justify-content: flex-end; margin: 10px 0 0; }
-    .share-link-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; max-width: 100%; }
-    .share-link-btn svg { width: 16px; height: 16px; flex: none; }
-    .share-link-out { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 560px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #111827; color: #f9fafb; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; }
-    .share-link-out input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: #1f2937; color: inherit; }
-    .share-link-out button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; cursor: pointer; }
-  </style>
-  <script>
-    (() => {
-      const FIELDS = ["rows", "seed", "championBias"];
-      const RUN = null; // a button to press after restoring, for pages that do not recompute on input
-      const $ = (id) => document.getElementById(id);
-      const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const dec = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-      const value = (f) => (f.type === 'checkbox' ? f.checked : f.value);
-      const DEFAULTS = Object.fromEntries(FIELDS.filter((id) => $(id)).map((id) => [id, value($(id))]));
-      // Only what differs from the page's own starting values goes in the link, so it stays short.
-      const read = () => {
-        const o = {};
-        for (const id of FIELDS) { const f = $(id); if (f && value(f) !== DEFAULTS[id]) o[id] = value(f); }
-        return o;
-      };
-      const apply = (o) => {
-        for (const id of FIELDS) {
-          const f = $(id);
-          if (!f || !(id in o)) continue;
-          if (f.type === 'checkbox') f.checked = !!o[id];
-          else if (f.tagName === 'SELECT' && ![...f.options].some((op) => op.value === String(o[id]))) continue;
-          else f.value = o[id];
-          f.dispatchEvent(new Event('input', { bubbles: true }));
-          f.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        const run = RUN && $(RUN);
-        if (run?.tagName === 'FORM') run.requestSubmit(); else run?.click();
-      };
-      const show = (url) => {
-        document.querySelector('.share-link-out')?.remove();
-        const box = document.createElement('div');
-        box.className = 'share-link-out';
-        box.setAttribute('role', 'status');
-        box.innerHTML = '<span>Link copied</span><input readonly aria-label="Shareable link"><button type="button">Close</button>';
-        box.querySelector('input').value = url;
-        box.querySelector('button').addEventListener('click', () => box.remove());
-        document.body.append(box);
-        return box;
-      };
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn share-link-btn';
-      btn.title = 'Copy a link that reopens this demo with your current inputs';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span>';
-      btn.addEventListener('click', async () => {
-        const url = `${location.origin}${location.pathname}?s=${enc(read())}`;
-        btn.dataset.link = url;
-        const box = show(url);
-        try { await navigator.clipboard.writeText(url); }
-        catch { box.querySelector('span').textContent = 'Copy this link:'; box.querySelector('input').select(); }
-        if (url.length > 8000) box.querySelector('span').textContent = 'Long link (some apps may cut it):';
-      });
-      // In the header's action row when it fits; on its own row under the header when it would push the page sideways.
-      const actions = document.querySelector('header .actions') || document.querySelector('.actions');
-      const row = document.createElement('div');
-      row.className = 'share-link-row';
-      const place = () => {
-        if (!actions) { if (!row.isConnected) { row.append(btn); document.body.prepend(row); } return; }
-        if (btn.parentElement !== actions) actions.append(btn);
-        if (actions.getBoundingClientRect().right > document.documentElement.clientWidth + 1) {
-          row.append(btn);
-          (actions.closest('header') || actions).after(row);
-        } else row.remove();
-      };
-      place();
-      let resizeTimer = 0;
-      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 150); });
-      const s = new URLSearchParams(location.search).get('s');
-      if (s) {
-        let o = null;
-        try { o = dec(s); } catch { /* a damaged link just opens the demo as normal */ }
-        if (o && typeof o === 'object') {
-          const go = () => setTimeout(() => apply(o), 80);
-          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-        }
-      }
-    })();
-  </script>
-  <!-- site-fixes-js --><script>
-    (() => {
-      const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
-      const fix = () => {
-        for (const el of document.querySelectorAll('body *')) {
-          if (el.hasAttribute('tabindex') || el.closest('svg')) continue;
-          const cs = getComputedStyle(el);
-          if (!/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
-          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
-          if (el.querySelector(FOCUSABLE)) continue;
-          el.tabIndex = 0;
-          el.setAttribute('data-scroll-focus', '');
-        }
-      };
-      let t = 0;
-      const soon = () => { clearTimeout(t); t = setTimeout(fix, 400); };
-      window.addEventListener('load', () => { fix(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); });
-      window.addEventListener('resize', soon);
-    })();
-  </script>
-  
+<script type="module" src="app.js"></script>
 <!-- fx:v2 --><script type="module" src="fx.js"></script><!-- /fx:v2 -->
 </body>
 </html>
